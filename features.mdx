@@ -1,0 +1,115 @@
+---
+title: Core Features of Sunrise Tech
+description: Explore the essential tools for organizing, editing, and collaborating on your project documentation.
+---
+
+## Overview
+
+Sunrise Tech provides powerful tools to streamline your documentation workflow. You organize content into folders, edit with rich formatting options, collaborate seamlessly with teams, and navigate efficiently using advanced search. These core features help you maintain professional, up-to-date docs for any project.
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with intuitive folder hierarchies.
+  </Card>
+  <Card title="Editing Tools" icon="edit-3" href="#editing-tools">
+    Format content using markdown and visual editors.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and track changes with your team.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search-navigation">
+    Quickly find and access any document.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+You create and manage folder structures to keep your documentation organized. Start by nesting folders for categories like `api/`, `guides/`, and `changelog/`.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    In the sidebar, click the new folder button. Enter a name like `features/` and select a parent folder.
+  </Step>
+  <Step title="Move Documents" icon="move">
+    Drag and drop files between folders. Use the context menu for bulk operations.
+  </Step>
+  <Step title="Rename or Delete" icon="settings">
+    Right-click a folder to rename or archive it. Deleted folders move to trash for recovery.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming like `v1.0/` for versions to simplify navigation.
+</Callout>
+
+## Editing and Formatting Tools
+
+Sunrise Tech supports markdown editing with live previews and advanced formatting. You insert tables, code blocks, and embeds directly.
+
+<Tabs>
+  <Tab title="Markdown Editor" icon="code">
+    Write in standard markdown. Preview renders instantly.
+
+````markdown
+# Heading
+
+- List item
+- Another item
+
+```javascript
+console.log("Hello, Sunrise Tech!");
+```
+````
+  </Tab>
+  <Tab title="Visual Editor" icon="edit-3">
+    Click buttons for bold, links, and images. Switch to source view anytime.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Markdown,HTML">
+```markdown
+**Bold text** and _italic_.
+[Link](https://docs.example.com)
+```
+```html
+<strong>Bold text</strong> and <em>italic</em>.
+<a href="https://docs.example.com">Link</a>
+```
+</CodeGroup>
+
+## Collaboration and Version Control
+
+Invite team members to co-edit documents. Sunrise Tech tracks every change with version history, comments, and approvals.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Share a document link or add emails via the share button. Set permissions like view, edit, or admin.
+  </Step>
+  <Step title="Review Changes" icon="git-branch">
+    View diff highlights and restore previous versions from history.
+  </Step>
+  <Step title="Add Comments" icon="message-circle">
+    Highlight text and leave inline feedback. Resolve threads when addressed.
+  </Step>
+</Steps>
+
+## Search and Navigation Functionalities
+
+Find documents instantly with full-text search across folders. Use breadcrumbs and quick jump links for navigation.
+
+```mermaid
+graph TD
+    A[Home] --> B[Search Bar]
+    B --> C[Results]
+    C --> D[Document]
+    A --> E[Folders]
+    E --> D
+```
+
+<Expandable title="Advanced Search Filters" default-open="false">
+  Filter by folder, date, or author. Use operators like `from:user` or `path:api/`.
+</Expandable>
+
+<Callout kind="info">
+  Explore the [Quickstart](/quickstart) to set up your first project and unlock these features.
+</Callout>

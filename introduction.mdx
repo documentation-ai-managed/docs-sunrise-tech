@@ -1,0 +1,123 @@
+---
+title: Welcome to Sunrise Tech
+description: Discover Sunrise Tech, your default documentation space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Sunrise Tech provides a centralized hub for your project documentation. You create, organize, and collaborate on docs with version control, search, and sharing features. Use it to streamline knowledge sharing across teams.
+
+<Callout kind="info">
+Sunrise Tech supports MDX for rich, interactive documentation with components like Cards and Steps.
+</Callout>
+
+## Key Features
+
+Sunrise Tech offers powerful tools for documentation management.
+
+<Columns cols={3}>
+  <Card title="Organized Workspaces" icon="folder" href="/quickstart">
+    Group docs into customizable workspaces for projects and teams.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="/concepts/versioning">
+    Track changes with full Git integration and rollback capabilities.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="/guide/search">
+    Find content instantly with semantic search across all docs.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Real-time Collaboration" icon="users" href="/authentication">
+    Edit docs together with live previews and comments.
+  </Card>
+  <Card title="Custom Components" icon="code" href="/configuration">
+    Embed interactive elements like `<Tabs>` and `<Steps>` in MDX.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com/register` with your email.
+  </Step>
+  <Step title="New Workspace" icon="plus">
+    Click "New Workspace" and name it for your project, like "API Docs".
+  </Step>
+  <Step title="Add First Doc" icon="file-plus">
+    Create `introduction.mdx` and start writing with MDX syntax.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Share your workspace link: `https://docs.example.com/your-workspace`.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  // Fetch your docs via API
+  const response = await fetch('https://api.example.com/workspaces/{workspaceId}/docs', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const docs = await response.json();
+  console.log(docs);
+  ```
+  ```bash
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+       https://api.example.com/workspaces/{workspaceId}/docs
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+Follow these to maintain consistency.
+
+<Tabs>
+  <Tab title="Colors" icon="palette">
+    Primary: `#3B82F6` (use for buttons and links).
+    
+    | Color     | Hex       | Usage                  |
+    |-----------|-----------|------------------------|
+    | Primary   | `#3B82F6` | CTAs, accents         |
+    | Secondary | `#1E40AF` | Headers, backgrounds  |
+    | Neutral   | `#6B7280` | Text, borders         |
+  </Tab>
+  <Tab title="Typography" icon="font">
+    Use system fonts: `-apple-system, BlinkMacSystemFont, sans-serif`.
+    
+    Headings: Bold, 1.5x line height.
+    Body: 16px base, 1.5 line height.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Customize themes via config:
+  
+  ```json
+  {
+    "theme": {
+      "colors": {
+        "primary": "#3B82F6"
+      }
+    }
+  }
+  ```
+</Expandable>
+
+## Next Steps
+
+Explore more with these guides:
+
+<Card title="Quickstart" icon="zap" href="/quickstart" horizontal>
+  Build your first doc space.
+</Card>
+
+<Card title="Authentication" icon="shield" href="/authentication" horizontal>
+  Secure your workspaces.
+</Card>
+
+<Callout kind="tip">
+  Check the <a href="/changelog">changelog</a> for latest features.
+</Callout>

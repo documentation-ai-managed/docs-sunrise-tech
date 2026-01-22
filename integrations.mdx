@@ -1,0 +1,156 @@
+---
+title: Integrations and Customizations
+description: Connect Sunrise Tech with third-party tools to enhance your documentation workflow.
+---
+
+## Supported Integrations
+
+Sunrise Tech integrates seamlessly with popular third-party tools. Use these connections to automate workflows, sync content, and extend functionality.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync documentation repositories and trigger builds on updates.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Receive real-time notifications for documentation changes.
+  </Card>
+  <Card title="Notion" icon="book-open" href="https://notion.so" target="_blank">
+    Import and export pages between platforms.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with GitHub for version control integration, then add Slack for team alerts.
+</Callout>
+
+## Setting Up Webhooks for Notifications
+
+Webhooks notify external services about events like page updates or new versions. Configure them in your Sunrise Tech dashboard.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Settings > Webhooks > New Webhook.
+  </Step>
+  <Step title="Configure Endpoint" icon="link">
+    Enter your endpoint URL, such as `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Select Events" icon="zap">
+    Choose events like `page.updated` or `version.published`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and save the configuration.
+  </Step>
+</Steps>
+
+<ParamField header="X-Sunrise-Signature" param-type="string" required="true">
+  HMAC SHA-256 signature for payload verification.
+</ParamField>
+
+<ParamField query="event" param-type="string" required="true">
+  Event type, e.g., `page.updated`.
+</ParamField>
+
+Here is an example webhook payload:
+
+<Response show-lines="true">
+```json
+{
+  "event": "page.updated",
+  "data": {
+    "id": "doc-123",
+    "title": "API Reference",
+    "url": "https://docs.example.com/docs/api"
+  },
+  "timestamp": "2024-10-15T10:30:00Z"
+}
+```
+</Response>
+
+Verify incoming webhooks with this Node.js example:
+
+<CodeGroup tabs="Node.js,Python">
+```javascript
+const crypto = require('crypto');
+app.post('/webhook', (req, res) => {
+  const signature = req.headers['x-sunrise-signature'];
+  const payload = JSON.stringify(req.body);
+  const expected = crypto.createHmac('sha256', 'YOUR_SECRET')
+    .update(payload)
+    .digest('hex');
+  if (signature === `sha256=${expected}`) {
+    console.log('Verified:', req.body);
+    res.status(200).send('OK');
+  } else {
+    res.status(401).send('Unauthorized');
+  }
+});
+```
+```python
+import hmac
+import hashlib
+from flask import Flask, request
+
+app = Flask(__name__)
+SECRET = 'YOUR_SECRET'
+
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    signature = request.headers.get('X-Sunrise-Signature')
+    payload = request.get_data()
+    expected = hmac.new(
+        SECRET.encode(), payload, hashlib.sha256
+    ).hexdigest()
+    if signature == f'sha256={expected}':
+        print('Verified:', request.json)
+        return 'OK', 200
+    return 'Unauthorized', 401
+```
+</CodeGroup>
+
+## Embedding External Content
+
+Embed content from other services directly into your Sunrise Tech pages.
+
+<Tabs>
+  <Tab title="Iframe" icon="layout">
+    Use iframes for dashboards or tools.
+
+````html
+<iframe
+  src="https://dashboard.example.com/embed/123"
+  width="100%"
+  height="400"
+  frameborder="0">
+</iframe>
+````
+  </Tab>
+  <Tab title="API Fetch" icon="database">
+    Dynamically load data.
+
+````javascript
+fetch('https://api.example.com/data')
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('embed').innerHTML = 
+      `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+  });
+````
+  </Tab>
+</Tabs>
+
+## Exporting Documentation
+
+Export your documentation to PDF, Markdown, or HTML for sharing.
+
+<Expandable title="Export Options" default-open="true">
+  1. Go to Project Settings > Export.
+  2. Select format (PDF, MD, HTML).
+  3. Choose pages or entire site.
+  4. Download or generate shareable link.
+</Expandable>
+
+<Callout kind="info">
+  Exports update automatically on rebuilds. Use webhooks to notify your CI/CD pipeline.
+</Callout>
+
+These integrations streamline your workflow. Explore [GitHub Actions](/integrations#supported-integrations) for automated deployments next.
